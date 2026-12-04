@@ -54,9 +54,8 @@ npm.package_manager = "aube"
 # - copy（models.*）: enabled = false で無効化。配備済みのファイルは消さずに残す
 # - merge（settings / config）: 編集エントリは enabled を受け付けないため、
 #   同じ id を空のソース（{}）で上書きして何もしない merge にする。既に書かれたキーは残る
-# - pig は macOS のパス（~/.pig）だけ。会社PCは macOS 前提
-#   （Linux 用パスを書くと、macOS で空の merge が ~/.config/pig/agent/settings.json を作ってしまう。
-#   Linux の会社機での対処は config.linux.toml のコメント参照）
+# - pig は macOS のパス（~/.pig）だけ。会社の端末は macOS のみで Linux 機は無いため
+#   （Linux 用パスを書くと、macOS で空の merge が ~/.config/pig/agent/settings.json を作ってしまう）
 # - octet はモデル・設定を管理していない（AGENTS.md / rules だけ）ので対象なし
 "~/.pi/agent/models.json"              = { source = "agents/pi/models.json", mode = "copy", enabled = false }
 "~/.pi/agent/settings.json/core"       = { source = "agents/empty/empty.json", merge = true }

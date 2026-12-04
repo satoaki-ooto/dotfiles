@@ -10,12 +10,6 @@
 PIG_HOME = "${HOME}/.config/pig"
 
 [dotfiles]
-# 注意: config.work.toml の「pig のモデル・設定を配らない」上書きは macOS のパス（~/.pig）だけ。
-# Linux の会社機（env = ["work"]）では下の settings.json / models.json が配られ、ローカルの設定を上書きする。
-# OS と役割の組み合わせで読み分けるファイル（config.work.linux.toml 等）は mise が読まず、
-# config.work.toml に Linux のパスを書くと macOS で空の settings.json が作られるため対応していない。
-# Linux の会社機を使うときは、その端末の config.local.toml で下の3キーを上書きする
-# （models.json は enabled = false、settings.json は agents/empty/empty.json を merge）
 # アプリが書き換える settings.json は merge で「自分のキー」だけ管理する
 # （core / defaults の役割分担は config.toml の pi のコメントと docs/pig.md 参照）
 "~/.config/pig/agent/settings.json/core"     = { source = "agents/pig/settings.json", merge = true }

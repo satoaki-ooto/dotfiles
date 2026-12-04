@@ -49,6 +49,24 @@ npm.package_manager = "aube"
 "~/.config/kilo/kilo.jsonc/core"     = { source = "agents/kilo/kilo.jsonc", merge = true }
 "~/.config/kilo/kilo.jsonc/defaults" = { source = "agents/kilo/kilo.defaults.jsonc", merge = "missing" }
 
+# pi / omp / pig のモデル・設定は会社PCでは端末ローカルで管理し、mise dot apply で上書きしない
+# （config.toml / config.macos.toml の同じキーをここで上書きして無効化する。AGENTS.md / rules は配る）
+# - copy（models.*）: enabled = false で無効化。配備済みのファイルは消さずに残す
+# - merge（settings / config）: 編集エントリは enabled を受け付けないため、
+#   同じ id を空のソース（{}）で上書きして何もしない merge にする。既に書かれたキーは残る
+# - pig は macOS のパス（~/.pig）だけ。会社PCは macOS 前提
+#   （Linux 用パスを書くと、空の merge で ~/.config/pig/agent/settings.json が作られてしまう）
+# - octet はモデル・設定を管理していない（AGENTS.md / rules だけ）ので対象なし
+"~/.pi/agent/models.json"              = { source = "agents/pi/models.json", mode = "copy", enabled = false }
+"~/.pi/agent/settings.json/core"       = { source = "agents/empty/empty.json", merge = true }
+"~/.pi/agent/settings.json/defaults"   = { source = "agents/empty/empty.json", merge = "missing" }
+"~/.omp/agent/models.yml"              = { source = "agents/omp/models.yml", mode = "copy", enabled = false }
+"~/.omp/agent/config.yml/core"         = { source = "agents/empty/empty.yml", merge = true }
+"~/.omp/agent/config.yml/defaults"     = { source = "agents/empty/empty.yml", merge = "missing" }
+"~/.pig/agent/models.json"             = { source = "agents/pig/models.json", mode = "copy", enabled = false }
+"~/.pig/agent/settings.json/core"      = { source = "agents/empty/empty.json", merge = true }
+"~/.pig/agent/settings.json/defaults"  = { source = "agents/empty/empty.json", merge = "missing" }
+
 # ---------------------------------------------------------------
 # パッケージ（packages/<name>.toml を ~/.config/mise/conf.d/ に symlink する）
 # この一覧が「この端末で使うもの」。conf.d/ は global config として読まれるので、

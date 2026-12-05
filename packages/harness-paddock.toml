@@ -1,0 +1,5 @@
+# harness-paddock（github:satoaki-ooto/harness-paddock）。pdk / pdkctl を入れる
+[tools."github:satoaki-ooto/harness-paddock"]
+version = "latest"
+# 自作ツールなのでリリース直後から使えるよう age 制限を外す
+minimum_release_age = "0d"

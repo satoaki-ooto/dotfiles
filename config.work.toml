@@ -108,4 +108,3 @@ npm.package_manager = "aube"
 
 # どちらの役割でも使わないパッケージ（packages/ に定義だけ残し、配備済みの symlink を消す）
 "~/.config/mise/conf.d/grok.toml"         = { mode = "absent" }
-"~/.config/mise/conf.d/strix.toml"        = { mode = "absent" }

@@ -3,3 +3,10 @@
 version = "latest"
 # 自作ツールなのでリリース直後から使えるよう age 制限を外す
 minimum_release_age = "0d"
+
+[settings]
+# mise は既定で版の一覧を中継サーバー（mise-versions.jdx.dev）から取るが、
+# 中継の反映はリリースから数分〜数十分遅れ、その間 `mise up` で上がらない。
+# 自作ツールはリリース直後に上げたいので、GitHub API に直接聞かせる。
+# 値は "owner/repo" 形式。"github:" 付きでは除外されない（mise 2026.11.9 で確認）。
+versions_host_exclude = ["satoaki-ooto/harness-paddock"]

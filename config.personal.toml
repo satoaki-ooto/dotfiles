@@ -73,7 +73,6 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/mise/conf.d/pig.toml"          = { source = "packages/pig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pnpm.toml"         = { source = "packages/pnpm.toml", mode = "symlink" }
 "~/.config/mise/conf.d/sops.toml"         = { source = "packages/sops.toml", mode = "symlink" }
-"~/.config/mise/conf.d/strix.toml"        = { source = "packages/strix.toml", mode = "symlink" }
 "~/.config/mise/conf.d/uv.toml"           = { source = "packages/uv.toml", mode = "symlink" }
 "~/.config/mise/conf.d/zig.toml"          = { source = "packages/zig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/zls.toml"          = { source = "packages/zls.toml", mode = "symlink" }
@@ -86,3 +85,4 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 
 # どちらの役割でも使わないパッケージ（packages/ に定義だけ残し、配備済みの symlink を消す）
 "~/.config/mise/conf.d/grok.toml"         = { mode = "absent" }
+"~/.config/mise/conf.d/strix.toml"        = { mode = "absent" }

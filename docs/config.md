@@ -13,6 +13,7 @@
 | `zsh/` | zsh の runcom と断片。詳細は [zsh.md](zsh.md) |
 | `tmux/` | tmux の設定。詳細は [tmux.md](tmux.md) |
 | `herdr/` | herdr の設定。詳細は [herdr.md](herdr.md) |
+| `paddock/` | paddock（harness-paddock）のロール定義。詳細は [paddock.md](paddock.md) |
 | `agents/` | コーディングエージェントの設定。詳細は [agents.md](agents.md) |
 
 - `zsh/zshrc` / `zsh/zpreztorc` / `zsh/zshenv` は `~/.zshrc` / `~/.zpreztorc` / `~/.zshenv` の実体
@@ -20,6 +21,7 @@
 - `zsh/personal/` / `zsh/work/` は役割別の断片。`~/.zsh.personal` / `~/.zsh.work` として deploy
 - `tmux/tmux.conf` は `~/.tmux.conf` の実体（symlink で deploy）
 - `herdr/config.toml` / `herdr/plugins/worktrunk/config.toml` は `~/.config/herdr/config.toml` / `~/.config/herdr/plugins/config/worktrunk/config.toml` の実体（symlink で deploy）。`herdr-worktrunk` プラグイン本体は `config.toml` の `[tasks.bootstrap]` で自動導入・有効化
+- `paddock/roles/` は personal 端末の `~/.config/paddock/roles` の実体（`config.personal.toml` からディレクトリ symlink で deploy。work 端末は参考用として端末ローカルで管理）
 - `agents/shared/` は全エージェント共通の指示（`AGENTS.md` / `rules/`）
 - `agents/<agent>/` はエージェント固有の設定。対応する設定ディレクトリへ deploy
 

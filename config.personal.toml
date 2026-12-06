@@ -44,6 +44,11 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/kilo/kilo.jsonc/core"     = { source = "agents/kilo/kilo.jsonc", merge = true }
 "~/.config/kilo/kilo.jsonc/defaults" = { source = "agents/kilo/kilo.defaults.jsonc", merge = "missing" }
 
+# paddock（harness-paddock）。personal のみ symlink で配備する。
+# work 端末では利用するエージェント構成が異なるため配布せず、paddock/roles/ を参考に
+# 端末ローカルで作成・管理する（docs/paddock.md 参照）。
+"~/.config/paddock/roles" = { source = "paddock/roles", mode = "symlink" }
+
 # ---------------------------------------------------------------
 # パッケージ（packages/<name>.toml を ~/.config/mise/conf.d/ に symlink する）
 # この一覧が「この端末で使うもの」。conf.d/ は global config として読まれるので、

@@ -70,15 +70,6 @@ post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprez
 "~/.config/herdr/plugins/config/worktrunk/config.toml" = { source = "herdr/plugins/worktrunk/config.toml", mode = "symlink" }
 
 # ---------------------------------------------------------------
-# paddock（harness-paddock）
-# 実体: paddock/roles/。ディレクトリごと symlink で配備するため、
-# ロールファイルの追加・編集はどちら側からでも同じ。
-# ランタイム状態（~/.local/state/paddock/state.json）は各端末ローカル管理のため
-# リポジトリ対象外（docs/paddock.md 参照）。
-# ---------------------------------------------------------------
-"~/.config/paddock/roles" = { source = "paddock/roles", mode = "symlink" }
-
-# ---------------------------------------------------------------
 # コーディングエージェント
 # 実体: agents/<agent>/。共通の指示（AGENTS.md / rules/）は agents/shared/ に置き、
 # 各エージェントから参照する（AGENTS.md は「全エージェントで共通」という位置づけ）

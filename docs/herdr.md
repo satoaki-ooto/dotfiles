@@ -1,6 +1,6 @@
 # herdr
 
-`~/.config/herdr/config.toml` と `herdr-worktrunk` プラグインの設定（`~/.config/herdr/plugins/config/worktrunk/config.toml`）をこのリポジトリからの symlink として管理する。
+`~/.config/herdr/config.toml` と `herdr-worktrunk` プラグインの設定（`~/.config/herdr/plugins/config/worktrunk/config.toml`）、ペインレイアウトのスクリプト（`~/.config/herdr/layouts/*.sh`）をこのリポジトリからの symlink として管理する。
 `herdr` 本体・プラグイン本体（`~/.config/herdr/plugins/github/`）・ランタイム状態（`plugins.json` / `session.json` / ログ / ソケット類）はこのリポジトリの対象外。
 
 ## 管理分担
@@ -9,6 +9,7 @@
 |---|---|---|
 | `~/.config/herdr/config.toml` | 自分（symlink） | `herdr/config.toml`（このリポジトリ） |
 | `~/.config/herdr/plugins/config/worktrunk/config.toml` | 自分（symlink） | `herdr/plugins/worktrunk/config.toml`（このリポジトリ） |
+| `~/.config/herdr/layouts/main-side-bottom.sh` | 自分（symlink） | `herdr/layouts/main-side-bottom.sh`（このリポジトリ）。`prefix+alt+l` で呼ぶ |
 | `~/.config/herdr/plugins/github/` | `herdr plugin`（`[tasks.bootstrap]` で自動導入・有効化） | 各端末ローカル（リポジトリ対象外） |
 | `~/.config/herdr/{plugins.json,session.json,*.log,*.sock}` など | herdr ランタイム | 各端末ローカル（リポジトリ対象外） |
 

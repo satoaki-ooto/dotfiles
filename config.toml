@@ -60,7 +60,7 @@ post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprez
 
 # ---------------------------------------------------------------
 # herdr
-# 実体: herdr/config.toml、herdr/plugins/worktrunk/config.toml。
+# 実体: herdr/config.toml、herdr/plugins/worktrunk/config.toml、herdr/layouts/*.sh。
 # symlink で配備するため、編集はどちら側からでも同じ。
 # プラグイン本体（~/.config/herdr/plugins/github/）は [tasks.bootstrap] で導入し、
 # ランタイムファイル（plugins.json / session.json / ログ / ソケット類）は
@@ -68,6 +68,7 @@ post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprez
 # ---------------------------------------------------------------
 "~/.config/herdr/config.toml"                          = { source = "herdr/config.toml", mode = "symlink" }
 "~/.config/herdr/plugins/config/worktrunk/config.toml" = { source = "herdr/plugins/worktrunk/config.toml", mode = "symlink" }
+"~/.config/herdr/layouts/main-side-bottom.sh"          = { source = "herdr/layouts/main-side-bottom.sh", mode = "symlink" }
 
 # ---------------------------------------------------------------
 # コーディングエージェント

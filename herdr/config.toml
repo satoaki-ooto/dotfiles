@@ -108,6 +108,13 @@ split_horizontal = "prefix+m"
 # type = "pane"
 # command = "lazygit"
 
+# Pane layout templates
+[[keys.command]]
+key = "prefix+alt+l"
+type = "shell"
+command = "~/.config/herdr/layouts/main-side-bottom.sh"
+description = "Layout: main + side + bottom"
+
 # herdr-worktrunk plugin actions
 [[keys.command]]
 key = "prefix+shift+g"

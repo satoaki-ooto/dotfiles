@@ -50,7 +50,7 @@ function __wt_dispatch() {
 
 # その時点の wt() がラッパーでなければ退避し、wt() をラッパーにする
 function __wt_ghtkn_install() {
-  (( $+commands[wt] )) || return 0
+  (( $+commands[wt] )) || return 1
   if (( $+functions[wt] )) && [[ "${functions[wt]}" != *__wt_ghtkn* ]]; then
     functions[__wt_shell_init_original]=$functions[wt]
   fi
@@ -58,13 +58,14 @@ function __wt_ghtkn_install() {
 }
 
 # 最初のプロンプト表示前に 1 回だけ差し替え直す（後から読まれる shell init に勝つため）
+# wt がまだ PATH に無い（後から mise 等で入る）ときは、差し替えられるまで毎回試す
 function __wt_ghtkn_precmd() {
-  __wt_ghtkn_install
+  __wt_ghtkn_install || return 0
   autoload -Uz add-zsh-hook
   add-zsh-hook -d precmd __wt_ghtkn_precmd
 }
 
-__wt_ghtkn_install
+__wt_ghtkn_install || true
 if [[ -o interactive ]]; then
   autoload -Uz add-zsh-hook
   add-zsh-hook precmd __wt_ghtkn_precmd

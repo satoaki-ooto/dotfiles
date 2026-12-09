@@ -7,6 +7,7 @@
 # `wt config shell init zsh`（00.eval.sh）はこのファイルより後に wt() を定義し直す（cd 反映用）。
 # 読み込み順に依存しないよう、読み込み時と最初のプロンプト表示前 (precmd, 1 回だけ) に
 # その時点の wt() を退避してラッパーに差し替える。
+# wt の実行ファイルが PATH に無い端末ではラッパーを定義しない（00.eval.sh の command -v wt を誤検知させないため）。
 
 # ラッパー本体
 function __wt_ghtkn() {
@@ -17,7 +18,7 @@ function __wt_ghtkn() {
 
   # トークンを使わないサブコマンドは ghtkn を通さない（gh.zsh と同じ理由）
   case "${1-}" in
-    (-h|--help|help|-V|--version|version|completion)
+    (''|-h|--help|help|-V|--version|version|completion)
       __wt_dispatch "$@"
       return
       ;;
@@ -25,12 +26,16 @@ function __wt_ghtkn() {
 
   # wt.zsh だけが読まれた場合でも動くよう、必要なら ghtkn.zsh を読む
   if (( ! $+functions[ghtkn_token] )); then
-    source "$HOME/.zsh/functions/ghtkn.zsh" || return
+    source "$HOME/.zsh/functions/ghtkn.zsh"
   fi
 
+  # トークンが取れなくても wt 自体は実行する（既存 worktree への switch など、GitHub を使わない操作を止めないため）
   local token
-  token="$(ghtkn_token "$(ghtkn_app)")" || return
-  local -x GH_TOKEN="$token"
+  if (( $+functions[ghtkn_token] )) && token="$(ghtkn_token "$(ghtkn_app)")"; then
+    local -x GH_TOKEN="$token"
+  else
+    print -u2 "wt: could not get a ghtkn token; running without GH_TOKEN (GitHub lookups may fail or use the keyring token)"
+  fi
   __wt_dispatch "$@"
 }
 
@@ -45,6 +50,7 @@ function __wt_dispatch() {
 
 # その時点の wt() がラッパーでなければ退避し、wt() をラッパーにする
 function __wt_ghtkn_install() {
+  (( $+commands[wt] )) || return 0
   if (( $+functions[wt] )) && [[ "${functions[wt]}" != *__wt_ghtkn* ]]; then
     functions[__wt_shell_init_original]=$functions[wt]
   fi

@@ -106,6 +106,12 @@ post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprez
 "~/.octet/AGENTS.md" = { source = "agents/shared/AGENTS.md", mode = "copy" }
 "~/.octet/rules"     = { source = "agents/shared/rules", mode = "copy" }
 
+# claude: ~/.claude/settings.json などはアプリが管理するので対象外。
+# Claude Code は AGENTS.md ではなく CLAUDE.md を読むため、名前を変えて copy する。
+# CLAUDE.md 内の @rules/... はファイル基準の相対パスなので ~/.claude/rules を指す。
+"~/.claude/CLAUDE.md" = { source = "agents/shared/AGENTS.md", mode = "copy" }
+"~/.claude/rules"     = { source = "agents/shared/rules", mode = "copy" }
+
 # ---------------------------------------------------------------
 # シェルへの mise 組み込み
 # zprofile 自体は mise が管理する（dotfiles は prezto の source ブロックだけ追加する）。

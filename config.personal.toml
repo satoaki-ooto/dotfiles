@@ -57,6 +57,7 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 # 外す: source を消して mode = "absent" にして mise dot apply
 # （エントリを消すだけだと配備済みの symlink が残り、読まれ続ける）
 # ---------------------------------------------------------------
+"~/.config/mise/conf.d/age.toml"          = { source = "packages/age.toml", mode = "symlink" }
 "~/.config/mise/conf.d/agent-hop.toml"    = { source = "packages/agent-hop.toml", mode = "symlink" }
 "~/.config/mise/conf.d/ags.toml"          = { source = "packages/ags.toml", mode = "symlink" }
 "~/.config/mise/conf.d/agy.toml"          = { source = "packages/agy.toml", mode = "symlink" }

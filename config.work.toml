@@ -75,6 +75,7 @@ npm.package_manager = "aube"
 # 外す: source を消して mode = "absent" にして mise dot apply
 # （エントリを消すだけだと配備済みの symlink が残り、読まれ続ける）
 # ---------------------------------------------------------------
+"~/.config/mise/conf.d/age.toml"          = { source = "packages/age.toml", mode = "symlink" }
 "~/.config/mise/conf.d/ags.toml"          = { source = "packages/ags.toml", mode = "symlink" }
 "~/.config/mise/conf.d/aube.toml"         = { source = "packages/aube.toml", mode = "symlink" }
 "~/.config/mise/conf.d/bun.toml"          = { source = "packages/bun.toml", mode = "symlink" }

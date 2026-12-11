@@ -1,0 +1,5 @@
+# hk（git hook マネージャー、aqua:jdx/hk）
+[tools.hk]
+version = "latest"
+# 追従を優先するため age 制限を外す
+minimum_release_age = "0d"

@@ -1,0 +1,5 @@
+# fnox（秘密情報マネージャー、github:jdx/fnox）
+[tools.fnox]
+version = "latest"
+# 追従を優先するため age 制限を外す
+minimum_release_age = "0d"

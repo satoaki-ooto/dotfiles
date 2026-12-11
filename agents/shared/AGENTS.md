@@ -42,3 +42,9 @@ When the active mode is unclear, confirm with the human before writing anything.
 
 - first read @rules/02-code-decision.md, then read @rules/03-coding.md
 - before finalizing each edit, verify against the rules above
+
+---
+
+## Worktree Rules
+
+- read @rules/04-worktree.md before creating, entering, or removing a git worktree, or creating a scratch directory

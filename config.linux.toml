@@ -17,9 +17,12 @@ PIG_HOME = "${HOME}/.config/pig"
 
 # アプリが書き換えないものは copy（実ファイル）。
 # 編集は agents/ 側で行い mise dot apply で反映する（ターゲット側を編集すると上書きされる）
-"~/.config/pig/agent/models.json" = { source = "agents/pig/models.json", mode = "copy" }
-"~/.config/pig/agent/AGENTS.md"   = { source = "agents/shared/AGENTS.md", mode = "copy" }
-"~/.config/pig/agent/rules"       = { source = "agents/shared/rules", mode = "copy" }
+"~/.config/pig/agent/models.json"             = { source = "agents/pig/models.json", mode = "copy" }
+"~/.config/pig/agent/AGENTS.md"               = { source = "agents/shared/AGENTS.md", mode = "copy" }
+"~/.config/pig/agent/rules"                   = { source = "agents/shared/rules", mode = "copy" }
+"~/.config/pig/agent/skills/design-doc-coach" = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.config/pig/agent/skills/git-issue-create" = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.config/pig/agent/skills/git-pr-create"    = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
 
 # pig は models.json だけを読む（models.jsonc は未参照のため無効）。
 # models.jsonc は誤認のもとになるので配備時に消す（内容は agents/pig/models.json に移行済み）

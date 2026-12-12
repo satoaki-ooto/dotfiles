@@ -14,6 +14,7 @@
 | `tmux/` | tmux の設定。詳細は [tmux.md](tmux.md) |
 | `herdr/` | herdr の設定。詳細は [herdr.md](herdr.md) |
 | `paddock/` | paddock（harness-paddock）のロール定義。詳細は [paddock.md](paddock.md) |
+| `openspec/` | OpenSpec のユーザー共通スキーマと `config.yaml` テンプレート（`packages/openspec.toml` から `~/.local/share/openspec/` へ copy、`zsh/lib/functions/openspec.zsh` で `openspec init` 時に適用） |
 | `agents/` | コーディングエージェントの設定。詳細は [agents.md](agents.md) |
 
 - `zsh/zshrc` / `zsh/zpreztorc` / `zsh/zshenv` は `~/.zshrc` / `~/.zpreztorc` / `~/.zshenv` の実体

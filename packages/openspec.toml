@@ -1,0 +1,18 @@
+# OpenSpec（npm:@fission-ai/openspec）
+#
+# bin は openspec のみ。
+#
+# npm backend は aube 前提（確認済み: 2026-12 / v2.3.0, v2.4.0）:
+# - SLSA provenance あり（paranoid = provenance と両立）
+# - typosquat ガード通過（週 180 万 DL 超。AUBE_ALLOWED_UNPOPULAR_PACKAGES 不要）
+# - `aube ignored-builds` は空（本体・依存とも lifecycle script なし）
+# - minimum_release_age = "0d" は mise 側の制限だけを外す。aube 自身の
+#   minimumReleaseAge（~/.config/aube/config.toml）は別に効くため、
+#   agents/aube/config.toml（packages/aube.toml から merge = true）の
+#   minimumReleaseAgeExclude で外している
+[tools."npm:@fission-ai/openspec"]
+version = "latest"
+minimum_release_age = "0d"
+
+[env]
+OPENSPEC_TELEMETRY = "0"

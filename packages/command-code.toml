@@ -8,13 +8,11 @@
 # - aube では provenance 検証・typosquat ガードを通り、`aube ignored-builds` も空
 # - minimum_release_age = "0d" は mise 側の制限だけを外す。aube 自身の
 #   minimumReleaseAge（~/.config/aube/config.toml）は別に効くため、
-#   下の [dotfiles] で aube の設定に minimumReleaseAgeExclude を merge して外している
+#   agents/aube/config.toml（packages/aube.toml から merge = true）の
+#   minimumReleaseAgeExclude で外している
 # - mise は aube をプロセス内で動かすので、install_env は効かない。
 #   [env] も mise activate 済みシェルでしか効かず、bootstrap などでは効かないため、
 #   aube の設定ファイル側で除外する
 [tools."npm:command-code"]
 version = "latest"
 minimum_release_age = "0d"
-
-[dotfiles]
-"~/.config/aube/config.toml/command-code" = { source = "../agents/aube/command-code.toml", merge = true }

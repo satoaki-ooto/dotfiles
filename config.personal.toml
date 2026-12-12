@@ -19,7 +19,6 @@ experimental = false
 npm.package_manager = "aube"
 
 [env]
-OPENSPEC_TELEMETRY = "0"
 # aube の typosquat ガード（週 1000 DL 未満は non-interactive で拒否）から
 # agent-hop だけ除外する。cf / zro など他のパッケージにはガードを効かせたままにする
 AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
@@ -77,6 +76,7 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/mise/conf.d/node.toml"         = { source = "packages/node.toml", mode = "symlink" }
 "~/.config/mise/conf.d/octet.toml"        = { source = "packages/octet.toml", mode = "symlink" }
 "~/.config/mise/conf.d/omp.toml"          = { source = "packages/omp.toml", mode = "symlink" }
+"~/.config/mise/conf.d/openspec.toml"     = { source = "packages/openspec.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pi.toml"           = { source = "packages/pi.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pig.toml"          = { source = "packages/pig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pnpm.toml"         = { source = "packages/pnpm.toml", mode = "symlink" }

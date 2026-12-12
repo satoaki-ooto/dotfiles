@@ -16,3 +16,10 @@ minimum_release_age = "0d"
 
 [env]
 OPENSPEC_TELEMETRY = "0"
+
+# ユーザー共通スキーマは XDG_DATA_HOME/openspec/schemas（既定: ~/.local/share/openspec/schemas）
+# から解決される（~/.config/openspec は config.json 専用）。
+# sandbox 内のエージェントから openspec を呼ぶケースを考慮し、symlink ではなく copy で配る。
+[dotfiles]
+"~/.local/share/openspec/schemas/issue-driven" = { source = "../openspec/schemas/issue-driven", mode = "copy" }
+"~/.local/share/openspec/templates/config.yaml" = { source = "../openspec/config.yaml", mode = "copy" }

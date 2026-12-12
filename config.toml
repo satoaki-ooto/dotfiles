@@ -27,6 +27,7 @@
 # 端末を `mise bootstrap` で自動復旧できるよう、pre-repos でも同期する。
 pre-repos = "if [ -e ~/.zprezto/.git ]; then git -C ~/.zprezto submodule update --init; fi"
 post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprezto submodule update --init"
+post-dotfiles = "sh ~/.config/mise/tmux/sync-tmuxinator.sh"
 
 # ---------------------------------------------------------------
 # dotfiles の deploy
@@ -53,8 +54,10 @@ post-repos = "git -C ~/.zprezto config submodule.recurse true && git -C ~/.zprez
 
 # ---------------------------------------------------------------
 # tmux
-# 実体: tmux/tmux.conf。symlink で配備するため、編集はどちら側からでも同じ。
-# プラグイン本体（~/.tmux/plugins/）は TPM 管理のためリポジトリ対象外（docs/tmux.md 参照）。
+# 実体: tmux/tmux.conf、tmux/tmuxinator/*.yml.erb。
+# ~/.tmux.conf は symlink で配備。~/.tmuxinator/*.yml は post-dotfiles フックで
+# tmux/tmuxinator/*.yml.erb への symlink を自動生成する（docs/tmux.md 参照）。
+# プラグイン本体（~/.tmux/plugins/）は TPM 管理のためリポジトリ対象外。
 # ---------------------------------------------------------------
 "~/.tmux.conf" = { source = "tmux/tmux.conf", mode = "symlink" }
 

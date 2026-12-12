@@ -19,7 +19,7 @@
 - `zsh/zshrc` / `zsh/zpreztorc` / `zsh/zshenv` は `~/.zshrc` / `~/.zpreztorc` / `~/.zshenv` の実体
 - `zsh/lib/` は `~/.zsh` の実体。全端末共通の断片
 - `zsh/personal/` / `zsh/work/` は役割別の断片。`~/.zsh.personal` / `~/.zsh.work` として deploy
-- `tmux/tmux.conf` は `~/.tmux.conf` の実体（symlink で deploy）
+- `tmux/tmux.conf` は `~/.tmux.conf` の実体（symlink で deploy）。`tmux/tmuxinator/*.yml.erb` は `post-dotfiles` フック（`tmux/sync-tmuxinator.sh`）で `~/.tmuxinator/*.yml` へ自動 symlink
 - `herdr/config.toml` / `herdr/plugins/worktrunk/config.toml` は `~/.config/herdr/config.toml` / `~/.config/herdr/plugins/config/worktrunk/config.toml` の実体（symlink で deploy）。`herdr-worktrunk` プラグイン本体は `config.toml` の `[tasks.bootstrap]` で自動導入・有効化
 - `paddock/roles/` は personal 端末の `~/.config/paddock/roles` の実体（`config.personal.toml` からディレクトリ symlink で deploy。work 端末は参考用として端末ローカルで管理）
 - `agents/shared/` は全エージェント共通の指示（`AGENTS.md` / `rules/`）

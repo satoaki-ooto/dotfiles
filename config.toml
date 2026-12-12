@@ -115,6 +115,28 @@ post-dotfiles = "sh ~/.config/mise/tmux/sync-tmuxinator.sh"
 "~/.claude/CLAUDE.md" = { source = "agents/shared/AGENTS.md", mode = "copy" }
 "~/.claude/rules"     = { source = "agents/shared/rules", mode = "copy" }
 
+# 共通スキル（agents/shared/skills/）。
+# 配備先の skills/ には dotfiles 管理外のスキルも同居するため、ディレクトリ単位ではなく
+# スキル単位で copy し、差分があれば mise dot apply / bootstrap で反映する。
+"~/.agents/skills/design-doc-coach"        = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.agents/skills/git-issue-create"        = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.agents/skills/git-pr-create"           = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+"~/.claude/skills/design-doc-coach"        = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.claude/skills/git-issue-create"        = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.claude/skills/git-pr-create"           = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+"~/.pi/agent/skills/design-doc-coach"      = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.pi/agent/skills/git-issue-create"      = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.pi/agent/skills/git-pr-create"         = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+"~/.omp/agent/skills/design-doc-coach"     = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.omp/agent/skills/git-issue-create"     = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.omp/agent/skills/git-pr-create"        = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+"~/.octet/skills/design-doc-coach"         = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.octet/skills/git-issue-create"         = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.octet/skills/git-pr-create"            = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+"~/.gemini/config/skills/design-doc-coach" = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
+"~/.gemini/config/skills/git-issue-create" = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
+"~/.gemini/config/skills/git-pr-create"    = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
+
 # ---------------------------------------------------------------
 # シェルへの mise 組み込み
 # zprofile 自体は mise が管理する（dotfiles は prezto の source ブロックだけ追加する）。

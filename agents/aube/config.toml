@@ -1,0 +1,8 @@
+# aube の minimumReleaseAge（既定 3 日）から除外するパッケージ一覧。
+# packages/aube.toml の [dotfiles] で ~/.config/aube/config.toml へ merge = true で配る。
+# mise dot の merge = true は同一キー（配列）を複数エントリから設定すると競合するため、
+# ここに一元管理する。
+minimumReleaseAgeExclude = [
+  "command-code",
+  "@fission-ai/openspec",
+]

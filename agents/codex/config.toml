@@ -1,0 +1,29 @@
+# codex のユーザー設定。~/.codex/config.toml へ merge = true で配る（core）。
+# codex 自身もこのファイルを書き換える（[projects] の trust など）ため、
+# ここにあるキーだけがリポジトリの所有物で、mise dot apply のたびに強制される。
+# キーは rust-v0.177.4 のソースで確認済み（2026-12）。codex には同等の環境変数がない。
+
+# 起動時の更新チェック（aqua で入れるので自己更新はしない。告知も不要）
+check_for_update_on_startup = false
+
+[analytics]
+# OpenAI への analytics 送信
+enabled = false
+
+[feedback]
+# feedback のアップロード
+enabled = false
+
+[otel]
+# 既定は "statsig"（OpenAI へ metrics を送る）。analytics を切っても止まらないので明示する
+metrics_exporter = "none"
+
+[features]
+image_generation = false
+# 親を切れば子も効かないはずだが未確認なので、子 feature も明示的に切る
+browser_use                 = false
+browser_use_full_cdp_access = false
+browser_use_external        = false
+computer_use = false
+pets          = false
+pets_creation = false

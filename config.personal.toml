@@ -64,6 +64,7 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/mise/conf.d/bun.toml"          = { source = "packages/bun.toml", mode = "symlink" }
 "~/.config/mise/conf.d/cf.toml"           = { source = "packages/cf.toml", mode = "symlink" }
 "~/.config/mise/conf.d/claude.toml"       = { source = "packages/claude.toml", mode = "symlink" }
+"~/.config/mise/conf.d/codex.toml"        = { source = "packages/codex.toml", mode = "symlink" }
 "~/.config/mise/conf.d/command-code.toml" = { source = "packages/command-code.toml", mode = "symlink" }
 "~/.config/mise/conf.d/fnox.toml"         = { source = "packages/fnox.toml", mode = "symlink" }
 "~/.config/mise/conf.d/gh.toml"           = { source = "packages/gh.toml", mode = "symlink" }

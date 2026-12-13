@@ -1,0 +1,9 @@
+# codex（aqua:openai/codex）
+[tools."aqua:openai/codex"]
+version = "latest"
+# 他エージェント CLI と同じく age 制限を外す
+minimum_release_age = "0d"
+
+# [env] は置かない（確認済み: 2026-12 / rust-v0.177.4）。
+# codex には機能を止める環境変数がない。更新チェック・analytics・feedback・
+# metrics・不要 feature の停止は agents/codex/config.toml（~/.codex/config.toml へ merge）で行う。

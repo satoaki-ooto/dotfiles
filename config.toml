@@ -91,6 +91,11 @@ post-dotfiles = "sh ~/.config/mise/tmux/sync-tmuxinator.sh"
 "~/.omp/agent/config.yml/core"            = { source = "agents/omp/config.yml", merge = true }
 "~/.omp/agent/config.yml/defaults"        = { source = "agents/omp/config.defaults.yml", merge = "missing" }
 
+# codex: codex 自身も ~/.codex/config.toml を書き換える（[projects] の trust など）ため、
+# merge で「自分のキー」だけ強制する。機能を止める環境変数が codex にはないので、
+# 更新チェック・analytics・feedback・metrics・不要 feature の停止はここで行う
+"~/.codex/config.toml/core"               = { source = "agents/codex/config.toml", merge = true }
+
 # アプリが書き換えないものは copy（実ファイル）として配る。
 # symlink だと sandbox 内で ~/.config/mise が見えず設定を読めず error になるため。
 # 編集は agents/ 側で行い mise dot apply で反映する（ターゲット側を編集すると次の apply で上書きされる。

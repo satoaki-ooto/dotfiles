@@ -101,18 +101,20 @@ post-dotfiles = "sh ~/.config/mise/tmux/sync-tmuxinator.sh"
 # 編集は agents/ 側で行い mise dot apply で反映する（ターゲット側を編集すると次の apply で上書きされる。
 # 取り込みたいときは mise dot add <ターゲット> で source に反映できる）
 "~/.pi/agent/models.json"          = { source = "agents/pi/models.json", mode = "copy" }
-"~/.pi/agent/AGENTS.md"            = { source = "agents/shared/AGENTS.md", mode = "copy" }
-"~/.pi/agent/rules"                = { source = "agents/shared/rules", mode = "copy" }
 # ~/.pi/agent/extensions/ は拡張の自動検出対象。settings.json への追記は不要
 "~/.pi/agent/extensions/guard-git-push.ts" = { source = "agents/pi/extensions/guard-git-push.ts", mode = "copy" }
 "~/.omp/agent/models.yml"          = { source = "agents/omp/models.yml", mode = "copy" }
 "~/.omp/agent/AGENTS.md"           = { source = "agents/shared/AGENTS.md", mode = "copy" }
 "~/.omp/agent/rules"               = { source = "agents/shared/rules", mode = "copy" }
 
+# ~/.agents/: エージェント共通の置き場。pi / pig / octet の AGENTS.md・rules・skills はここに集約する。
+# 3 つとも ~/.agents/ にあれば読むので、各エージェントのディレクトリには配らない。
+# エージェント個別の skills などが必要になったら、そのエージェントのディレクトリに個別エントリを足す。
+"~/.agents/AGENTS.md" = { source = "agents/shared/AGENTS.md", mode = "copy" }
+"~/.agents/rules"     = { source = "agents/shared/rules", mode = "copy" }
+
 # octet: ~/.octet/config.toml / credentials/ はアプリが管理する（config.toml.lock 付き）ので対象外。
-# AGENTS.md と rules だけ copy する。
-"~/.octet/AGENTS.md" = { source = "agents/shared/AGENTS.md", mode = "copy" }
-"~/.octet/rules"     = { source = "agents/shared/rules", mode = "copy" }
+# AGENTS.md / rules / skills は上の ~/.agents/ から読む。
 
 # claude: ~/.claude/settings.json などはアプリが管理するので対象外。
 # Claude Code は AGENTS.md ではなく CLAUDE.md を読むため、名前を変えて copy する。
@@ -129,15 +131,9 @@ post-dotfiles = "sh ~/.config/mise/tmux/sync-tmuxinator.sh"
 "~/.claude/skills/design-doc-coach"        = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
 "~/.claude/skills/git-issue-create"        = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
 "~/.claude/skills/git-pr-create"           = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
-"~/.pi/agent/skills/design-doc-coach"      = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
-"~/.pi/agent/skills/git-issue-create"      = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
-"~/.pi/agent/skills/git-pr-create"         = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
 "~/.omp/agent/skills/design-doc-coach"     = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
 "~/.omp/agent/skills/git-issue-create"     = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
 "~/.omp/agent/skills/git-pr-create"        = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
-"~/.octet/skills/design-doc-coach"         = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
-"~/.octet/skills/git-issue-create"         = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
-"~/.octet/skills/git-pr-create"            = { source = "agents/shared/skills/git-pr-create", mode = "copy" }
 "~/.gemini/config/skills/design-doc-coach" = { source = "agents/shared/skills/design-doc-coach", mode = "copy" }
 "~/.gemini/config/skills/git-issue-create" = { source = "agents/shared/skills/git-issue-create", mode = "copy" }
 "~/.gemini/config/skills/git-pr-create"    = { source = "agents/shared/skills/git-pr-create", mode = "copy" }

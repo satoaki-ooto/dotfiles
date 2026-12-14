@@ -1,14 +1,13 @@
 # pig（`agents/pig/` → OS ごとの設定 root。macOS: `~/.pig/agent`、Linux: `~/.config/pig/agent`）
 
 pi と同じ方式（詳細は [pi.md](pi.md)）。共通の方式は [agents.md](agents.md)。
-`AGENTS.md` / `rules/` は `agents/shared/` を共有する。
+`AGENTS.md` / `rules/` / skills は pig が `~/.agents/` から読むので、pig の root には配らない。
 
 | ファイル | 手法 | 内容 |
 |---|---|---|
 | `settings.json` | `merge = true` | 強制するキー（`theme` / `enableAnalytics`） |
 | `settings.defaults.json` | `merge = "missing"` | 既定値だけ配るキー（`defaultProvider` / `defaultModel`） |
 | `models.json` | `copy` | runinfra の定義。pi の `models.json` と中身は別物（pig は `models.json` のみ読む） |
-| `AGENTS.md` / `rules/` | `copy` | `agents/shared/` から。pi と共通 |
 
 - pig の設定 root は pig が `PIG_HOME` → `XDG_CONFIG_HOME` → `~/.pig` の順で決める。
   配備先と pig の読み先を確実に一致させるため、`config.macos.toml` / `config.linux.toml` の

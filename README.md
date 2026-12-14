@@ -187,17 +187,15 @@ copy 対象は `config.toml` と OS 別の `config.macos.toml` / `config.linux.t
 | 配備先 target | repo 内の source |
 |---|---|
 | `~/.pi/agent/models.json` | `agents/pi/models.json` |
-| `~/.pi/agent/AGENTS.md` | `agents/shared/AGENTS.md` |
-| `~/.pi/agent/rules/` | `agents/shared/rules/` |
+| `~/.agents/AGENTS.md` | `agents/shared/AGENTS.md` |
+| `~/.agents/rules/` | `agents/shared/rules/` |
 | `~/.pi/agent/extensions/guard-git-push.ts` | `agents/pi/extensions/guard-git-push.ts` |
 | `~/.pig/agent/models.json`（macOS）/ `~/.config/pig/agent/models.json`（Linux） | `agents/pig/models.json` |
-| `~/.pig/agent/AGENTS.md`（macOS）/ `~/.config/pig/agent/AGENTS.md`（Linux） | `agents/shared/AGENTS.md` |
-| `~/.pig/agent/rules/`（macOS）/ `~/.config/pig/agent/rules/`（Linux） | `agents/shared/rules/` |
 | `~/.omp/agent/models.yml` | `agents/omp/models.yml` |
 | `~/.omp/agent/AGENTS.md` | `agents/shared/AGENTS.md` |
 | `~/.omp/agent/rules/` | `agents/shared/rules/` |
-| `~/.octet/AGENTS.md` | `agents/shared/AGENTS.md` |
-| `~/.octet/rules/` | `agents/shared/rules/` |
+
+pi / pig / octet は `~/.agents/` の `AGENTS.md` / `rules/` を読むため、各エージェントのディレクトリには配らない。
 
 ファイルの copy target を直接編集した場合は、差分を source に戻してから Git に記録する。
 
@@ -224,7 +222,7 @@ mise dot add ~/.pi/agent/models.json
 
 - `mise dot add --changed` は copy mode の通常ファイルが対象。`merge` entry は対象外
 - `rules/` のようなディレクトリ copy は、target 側ではなく `agents/shared/rules/` の source を直接編集する
-- `AGENTS.md` の source は pi / pig / omp / octet で共通。1つの target から取り込むと全エージェントに影響する
+- `AGENTS.md` の source は `~/.agents/`（pi / pig / octet が読む）/ omp / claude で共通。1つの target から取り込むと全エージェントに影響する
 - `dot diff` は配備差分、`git status` は repo の変更を見ている。両方を確認する
 
 ### symlink / merge で配備した target

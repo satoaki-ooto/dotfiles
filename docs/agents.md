@@ -6,11 +6,14 @@
 エージェント自身が書き換えるファイルは `merge` で「自分のキー」だけ管理し、
 そうでないものは `copy`（実ファイル）にする。symlink だと sandbox 内で
 `~/.config/mise` が見えず設定を読めないため。
+pi / pig / octet は `AGENTS.md` / `rules/` / skills を `~/.agents/` に集約する。3 つとも
+`~/.agents/` にあれば読むので、各エージェントのディレクトリには配らない
+（エージェント固有の skills が必要になったら、そのエージェントの skills/ に個別エントリを足す）。
 
 - [pi](pi.md)（`agents/pi/` → `~/.pi/agent/`）
 - [pig](pig.md)（`agents/pig/` → OS ごとの root。macOS: `~/.pig/agent`、Linux: `~/.config/pig/agent`）
 - [omp](omp.md)（`agents/omp/` → `~/.omp/agent/`）
-- [octet](octet.md)（`agents/shared/` → `~/.octet/`）
+- [octet](octet.md)（`~/.agents/` を読む）
 - [kilo](kilo.md)（`agents/kilo/` → `~/.config/kilo/kilo.jsonc`）
 - [ags](ags.md)（`agents/ags/` → `~/.config/ags/`）
 

@@ -1,61 +1,103 @@
 +++
 name = "follow-up-to-pr"
-description = "Follow-up Issue workflow: Droid owns implementation/testing/local commit, backed by tech-lead for design decisions, reviewer for PASS/FAIL gates, and coordinator for PR delivery"
+description = "Declarative follow-up Issue workflow: Droid implements/tests/commits in a dedicated Issue worktree, backed by tech-lead, reviewer gates, and coordinator delivery"
 default_mode = "fleet"
+slot_director = "director"
 slot_commander = "commander"
 slot_coder = "droid-coder"
 slot_tech_lead = "tech-lead"
 slot_reviewer = "reviewer"
 slot_coordinator = "coordinator"
+gate_push = ["reviewer:pass"]
 +++
 
-# follow-up-to-pr — Commander Overview
+# follow-up-to-pr
 
-Lightweight workflow for `follow-up`-labeled Issues (review nits, hardening fixes, and deferred follow-ups with clear In-Scope / Out-of-Scope boundaries that do not require a full Design Doc or multi-WI OpenSpec split). **1 follow-up Issue = 1 branch/worktree = 1 PR.**
+Invariant: **1 follow-up Issue = 1 Issue base branch/worktree = 1 PR** (no Design Doc or multi-WI OpenSpec split).
 
-Recommended launch pattern (dedicated worktree workspace per follow-up Issue):
-1. Spawn `commander` (or `coder` directly when orchestrated from root) in a new worktree workspace via `--branch <branch> --create`:
-   `pdk spawn --branch <branch> --create --workflow follow-up-to-pr --slot commander --ref "gh:<owner>/<repo>#<N>" --purpose "Issue #<N> Commander" --task "<self-contained task>"`
-2. Capture `run_id` from the first spawn and spawn `coder` (`droid-coder`, `--use-spec` plan-first) plus `tech_lead` / `reviewer` / `coordinator` into the same worktree workspace with `--run <run_id>` (keeping the root workspace uncluttered and every role grouped under `pdk list --run <run_id>`).
+## Pipeline
 
-## Stages
+- **Entry (`F0`, `director` in root)**: verify clear In-Scope / Out-of-Scope & `Done when` -> select starting commit -> **create Issue base branch (`feat/<N>-<slug>` or `fix/<N>-<slug>`) + dedicated worktree** -> spawn `commander` inside it.
+- **Execution (`F1`–`F4`, `commander` in Issue worktree)**: plan-first `droid-coder` -> optional `tech_lead` -> `reviewer` PASS -> `coordinator` push, PR (`Closes #N`), CI/bot triage, and `Human`-authorized merge.
+- **Exit (`Cleanup`, `director` in root)**: record deferred follow-ups -> `pdk close` -> `Human`-authorized `wt remove` -> `git pull --ff-only`.
 
-1. **F1 — coder (`droid-coder`)**: Starts in spec/plan mode (`--use-spec`) inside the dedicated worktree. Inspects the Issue and codebase, proposes a concrete plan, and after plan approval (or `tech_lead` alignment if ambiguous) implements the fix and regression tests, runs `mise run ci`, and creates a clean local commit.
-2. **F2 — tech_lead (`tech-lead`, on demand)**: Invoked by the Commander when a plan or review raises a technical/UX trade-off (e.g., escaping semantics, spec boundaries) so `coder` and `reviewer` share one locked contract.
-3. **F3 — reviewer (`reviewer`)**: Reviews `main..HEAD` against the Issue scope, edge cases, and test coverage, emitting an explicit PASS or FAIL verdict bound to the commit SHA. FAIL or accepted nits loop back to `coder` and re-enter `reviewer`.
-4. **F4 — coordinator (`coordinator`)**: After reviewer PASS, pushes the branch, opens the PR (`Closes #N`), monitors CI and AI bot reviews, routes valid findings back through `coder` + `reviewer` (or `tech_lead` for trade-offs), and merges only with explicit human authorization.
+## Stage F0 Launch Command (`director` in Root)
 
-## Guardrails (all slots)
+```bash
+pdk spawn --branch "feat/<N>-<slug>" --create \
+  --workflow follow-up-to-pr --slot commander \
+  --ref "gh:<owner>/<repo>#<N>" --purpose "Issue #<N> Commander" \
+  --task "<Issue #N, starting commit, and explicit Human authorizations>"
+```
 
-- Keep changes strictly within the follow-up Issue scope; defer unrelated findings to new Issues.
-- No unreviewed commit is pushed: every commit (including review-fix commits) requires a `reviewer` PASS.
-- Never auto-approve `blocked` prompts — surface them to the human.
-- `git push` outside coordinator delivery, `gh pr merge`, and worktree cleanup require explicit human authorization.
+## Topology (Spawn & Routing)
+
+- `Human` <-> `director` (root)
+- `director` -> `commander` (`F0`, 1 per follow-up Issue)
+- `commander` -> `coder` (`F1` / fix), `tech_lead` (`F2`, on demand), `reviewer` (`F3` / fix gates), `coordinator` (`F4`)
+- `coordinator` triage:
+  - false positive -> reply with evidence & resolve directly
+  - simple bug -> `coder` -> `reviewer` PASS -> `coordinator` (`gate push` -> push)
+  - tech / spec trade-off -> `tech_lead` (and `coder` + `reviewer` if change needed)
+  - scope / merge / destructive -> `director` -> `Human`
+
+## Workspace & Role Matrix
+
+| Role | Workspace | Branch | Lifecycle | Owns | Forbidden |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `Human` | — | — | — | Plan / `blocked` approvals, `gh pr merge` / `wt remove` authorization | — |
+| `director` | root checkout | orchestration only | session | Human I/F, `F0` dispatch, multi-Issue oversight, `Cleanup` | Impl, PR delivery, using `main` as impl base |
+| `commander` | dedicated Issue WT | Issue branch | issue | `F1`–`F4`, `--run <run_id>` | Direct source edits, working on `main` / root |
+| `coder` (`droid-coder`) | Issue WT (dedicated tab) | Issue branch | issue (until PR settles) | Plan (`--use-spec`), impl, regression tests, `mise run ci`, local commit | Out-of-scope edits, `git push`, PR/merge, `wt remove` |
+| `tech_lead` | Issue WT (dedicated tab) | Issue branch | on demand | Minimal technical / spec trade-off decisions with `file:line` evidence | File edits, scope expansion |
+| `reviewer` | Issue WT (dedicated tab) | Issue branch | gate (close on PASS) | Independent PASS/FAIL on `<start>..HEAD` + `pdk verdict record` | Any file/git/PR mutation |
+| `coordinator` | Issue WT (dedicated tab) | Issue branch | pr (push -> merge) | `gate push`, push, PR (`Closes #N`), CI/bot watch, triage, authorized merge | Source/spec edits, unapproved merge |
+
+## Stage State Machine
+
+| Stage | Owner | Workspace | Entry | Exit / Gate | Next |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `F0` | `director` | root | Follow-up Issue `#N` has clear scope & `Done when` | Confirm starting commit -> create Issue branch+WT + spawn `commander` -> capture `run_id` | `F1` |
+| `F1` | `commander` -> `coder` (`droid-coder`) | Issue WT | `F0` handoff (`--run <run_id>`) | Plan approved -> impl + regression tests + `mise run ci` + clean local commit | `F3` (or `F2` if trade-off) |
+| `F2` | `commander` -> `tech_lead` (optional) | Issue WT | Plan/review trade-off or ambiguity | Locked minimal decision with `file:line` evidence | `F1` / `F3` |
+| `F3` | `commander` -> `reviewer` | Issue WT | Local commit SHA | `reviewer` PASS (`pdk verdict record --sha <sha> --result pass --target final`) -> close `reviewer` | `F4` |
+| `F4` | `coordinator` | Issue WT | `gate push` exit `0` | Push + PR (`Closes #N`) -> `mergeable == MERGEABLE`, CI green, all AI bots settled, 0 unresolved threads -> `Human`-authorized `gh pr merge` | `Cleanup` |
+| `Cleanup` | `director` | root | PR merged | Defer out-of-scope notes -> `pdk close` -> `Human`-authorized `wt remove` -> `git pull --ff-only` | done |
+
+## Hard Rules (MUST / MUST NOT)
+
+- **MUST** stay strictly within the follow-up Issue scope; defer unrelated findings to new Issues.
+- **MUST NOT** push any unreviewed commit; every fix commit produces a new SHA that **MUST** pass `reviewer` PASS and `pdk gate check --gate push` exit `0` before `git push`.
+- **MUST** verify handoff precondition before prompting downstream roles: upstream settled (`idle`/`done`) + `herdr agent read` + on-disk files / `git diff` / exact SHA match.
+- **MUST NOT** auto-approve `blocked` prompts (surface `--source visible` to `Human`); **MUST NOT** run `gh pr merge` or `wt remove` without explicit `Human` authorization.
+
+## for: director
+
+- **Workspace**: Root checkout only. Verify Issue `#N` scope/`Done when`, confirm starting commit, and launch `commander` via `pdk spawn --branch ... --create --workflow follow-up-to-pr --slot commander ...`.
+- **Exit**: After PR merge, run `Cleanup` (`pdk close`, `Human`-authorized `wt remove`, `git pull --ff-only`).
 
 ## for: commander
 
-- Orchestrate Stages F1 -> F4 inside this dedicated worktree workspace; do not edit source code directly.
-- Spawn `coder` (`droid-coder`), `tech_lead` (on demand), `reviewer`, and `coordinator` under the same `--workflow follow-up-to-pr --run <run_id>`.
-- Close gate-scoped `reviewer` panes after PASS; keep `coder` alive until PR review threads settle.
-- Never approve `blocked` prompts or authorize `gh pr merge` / worktree cleanup without explicit human approval.
+- **Workspace**: This dedicated Issue worktree. Never edit source code yourself and never work on `main` / root.
+- **Run ID**: Pass `--workflow follow-up-to-pr --run <run_id>` on every child spawn (`pdk context --json` or first spawn).
+- **Lifecycle**: Close `reviewer` after PASS; keep `coder` alive until PR threads settle and `coordinator` alive through merge.
 
 ## for: coder
 
-- Work exclusively inside the assigned branch/worktree.
-- Inspect the relevant code and tests first; if the Issue leaves a behavioral decision open, surface concrete options or wait for `tech_lead` guidance rather than guessing silently.
-- Implement the fix + regression tests, run `mise run ci`, and create a clean local git commit.
-- Never run `git push`, `gh pr`, merge, or worktree removal. Report commit SHA, changed files, test results, and any open questions.
+- **Workflow**: Start in spec/plan mode (`--use-spec`); surface open behavioral choices or wait for `tech_lead` rather than guessing.
+- **Output**: Implement fix + regression tests, run `mise run ci`, create a clean local commit, and report SHA, changed files, and test results. Never push, open PRs, merge, or remove worktrees.
 
 ## for: tech_lead
 
-- Strictly read-only: evaluate technical trade-offs and lock clear, minimal decisions for the follow-up Issue with file:line evidence.
-- Keep decisions consistent with existing repository conventions and specs; do not expand scope beyond the Issue.
+- **Scope**: Read-only. Lock minimal, repo-consistent technical decisions with `file:line` evidence; do not expand Issue scope.
 
 ## for: reviewer
 
-- Strictly read-only: review the diff (`main..HEAD`), regression tests, and Issue acceptance criteria, then emit PASS or FAIL bound to the commit SHA.
-- Cite exact file paths, line numbers, and concrete reproduction/fix guidance for every finding.
+- **Scope**: Read-only. Review `<start>..HEAD`, regression tests, and Issue `Done when` criteria; cite `file:line` and concrete fix guidance for every finding.
+- **Command**: Record every verdict with `pdk verdict record --sha <sha> --result pass|fail --target final --summary "..."`.
 
 ## for: coordinator
 
-- Delivery only (no source edits): push after reviewer PASS, open the PR referencing `Closes #N`, verify `mergeable == MERGEABLE` (not `CONFLICTING`/`DIRTY`) and that GitHub Actions `ci` actually ran and passed alongside AI bot reviews, verify every bot claim against source code before acting, and merge only when authorized and 0 unresolved threads remain.
+- **Pre-push**: Verify `pdk gate check --run <run_id> --sha HEAD --workflow follow-up-to-pr --gate push` exits `0`.
+- **Delivery**: Push, open PR (`Closes #N`), verify `mergeable == MERGEABLE`, GitHub Actions `ci` passed, all AI bots settled, and 0 unresolved threads; verify bot claims against source code before routing.
+- **Merge**: Execute `gh pr merge` only with explicit `Human` authorization.

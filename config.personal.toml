@@ -20,7 +20,7 @@ npm.package_manager = "aube"
 
 [env]
 # aube の typosquat ガード（週 1000 DL 未満は non-interactive で拒否）から
-# agent-hop だけ除外する。cf / zro など他のパッケージにはガードを効かせたままにする
+# agent-hop だけ除外する。cf など他のパッケージにはガードを効かせたままにする
 AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 # PIG_HOME は config.macos.toml / config.linux.toml で OS ごとに固定する（docs/pig.md 参照）
 
@@ -86,7 +86,6 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/mise/conf.d/uv.toml"           = { source = "packages/uv.toml", mode = "symlink" }
 "~/.config/mise/conf.d/zig.toml"          = { source = "packages/zig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/zls.toml"          = { source = "packages/zls.toml", mode = "symlink" }
-"~/.config/mise/conf.d/zro.toml"          = { source = "packages/zro.toml", mode = "symlink" }
 
 # もう一方の役割（personal / work）だけで使うパッケージ。役割を切り替えたときに残らないよう消す
 "~/.config/mise/conf.d/microsandbox.toml" = { mode = "absent" }
@@ -95,3 +94,4 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 
 # どちらの役割でも使わないパッケージ（packages/ に定義だけ残し、配備済みの symlink を消す）
 "~/.config/mise/conf.d/grok.toml"         = { mode = "absent" }
+"~/.config/mise/conf.d/zro.toml"          = { mode = "absent" }

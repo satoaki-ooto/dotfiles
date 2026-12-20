@@ -77,6 +77,7 @@ pdk spawn --branch "feat/<N>-<slug>" --create \
 - **MUST** separate facts (`pdk verdict record`, verified inside spawned `fleet` panes for gates) from advisory memory (`pdk memory add`; never feeds gates).
 - **MUST** verify handoff precondition before prompting downstream roles: upstream settled (`idle`/`done`) + `herdr agent read` + on-disk files / `git diff` / exact SHA match.
 - **MUST NOT** auto-approve `blocked` prompts (surface `--source visible` to `Human`); **MUST NOT** run `gh pr merge` or `wt remove` without explicit `Human` authorization.
+- **Approval observation**: After `Human` resolves a `blocked` prompt, record once via `pdk approval record [--repo-context] --json < payload.json` (closed enums only; leave unconfirmed fields `"unknown"` without follow-up questions; never put raw commands/paths/dialog text in CLI args, records, or Memory; surface failures visibly without blind retries).
 - Note: if spawned with `--workflows-dir <dir>`, pass the same `--workflows-dir <dir>` (or `PADDOCK_WORKFLOWS_DIR`) to `pdk gate check`.
 
 ## for: director

@@ -70,6 +70,7 @@ pdk spawn --branch "feat/<N>-<slug>" --create \
 - **MUST NOT** push any unreviewed commit; every fix commit produces a new SHA that **MUST** pass `reviewer` PASS and `pdk gate check --gate push` exit `0` before `git push`.
 - **MUST** verify handoff precondition before prompting downstream roles: upstream settled (`idle`/`done`) + `herdr agent read` + on-disk files / `git diff` / exact SHA match.
 - **MUST NOT** auto-approve `blocked` prompts (surface `--source visible` to `Human`); **MUST NOT** run `gh pr merge` or `wt remove` without explicit `Human` authorization.
+- **Approval observation**: After `Human` resolves a `blocked` prompt, record once via `pdk approval record [--repo-context] --json < payload.json` (closed enums only; leave unconfirmed fields `"unknown"` without follow-up questions; never put raw commands/paths/dialog text in CLI args, records, or Memory; surface failures visibly without blind retries).
 
 ## for: director
 

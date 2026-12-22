@@ -79,6 +79,7 @@ AUBE_ALLOWED_UNPOPULAR_PACKAGES = "agent-hop"
 "~/.config/mise/conf.d/octet.toml"        = { source = "packages/octet.toml", mode = "symlink" }
 "~/.config/mise/conf.d/omp.toml"          = { source = "packages/omp.toml", mode = "symlink" }
 "~/.config/mise/conf.d/openspec.toml"     = { source = "packages/openspec.toml", mode = "symlink" }
+"~/.config/mise/conf.d/pando.toml"        = { source = "packages/pando.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pi.toml"           = { source = "packages/pi.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pig.toml"          = { source = "packages/pig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pnpm.toml"         = { source = "packages/pnpm.toml", mode = "symlink" }

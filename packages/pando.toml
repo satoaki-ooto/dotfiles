@@ -1,0 +1,5 @@
+# pando（github:xseman/pando）
+[tools."github:xseman/pando"]
+version = "0.18.0"
+asset_pattern = 'pando-{{ os(macos="darwin", linux="linux") }}-{{ arch(x64="amd64", arm64="arm64") }}'
+bin = "pando"

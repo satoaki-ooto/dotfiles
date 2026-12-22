@@ -96,6 +96,7 @@ npm.package_manager = "aube"
 "~/.config/mise/conf.d/octet.toml"        = { source = "packages/octet.toml", mode = "symlink" }
 "~/.config/mise/conf.d/omp.toml"          = { source = "packages/omp.toml", mode = "symlink" }
 "~/.config/mise/conf.d/openspec.toml"     = { source = "packages/openspec.toml", mode = "symlink" }
+"~/.config/mise/conf.d/pando.toml"        = { source = "packages/pando.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pi.toml"           = { source = "packages/pi.toml", mode = "symlink" }
 "~/.config/mise/conf.d/pig.toml"          = { source = "packages/pig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/rust.toml"         = { source = "packages/rust.toml", mode = "symlink" }

@@ -12,6 +12,14 @@
 # ~/.local/bin を PATH に入れる。zshenv は全 zsh で最初に読まれるためここで設定する
 export PATH="$HOME/.local/bin:$PATH"
 
+# 更新前から動いている tmux や herdr などから、消えた旧版 zsh を指す FPATH を継ぐと標準関数を読めない。
+# 標準関数 (compinit で代表) が見つからないときだけ、FPATH なしで起動した zsh の既定値に戻す。
+() {
+  (( $# )) && return
+  fpath=( ${(f)"$(unset FPATH; zsh -fc 'print -l $fpath')"} )
+  typeset -g +x FPATH
+} $^fpath/compinit(N)
+
 # Ensure that a non-login, non-interactive shell has a defined environment.
 if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprofile"

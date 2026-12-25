@@ -17,12 +17,16 @@ fi
 if [ -x /opt/homebrew/bin/brew ] && [ -f /opt/homebrew/bin/brew ]; then
   if [ -n "${ZSH_VERSION-}" ]; then
     eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+    # brew shellenv が export する FPATH を子の zsh が継ぐと、zsh 更新後に消えた旧版の関数パスを見続ける
+    typeset +x FPATH
   elif [ -n "${BASH_VERSION-}" ]; then
     eval "$(/opt/homebrew/bin/brew shellenv bash)"
   fi
 elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
   if [ -n "${ZSH_VERSION-}" ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+    # brew shellenv が export する FPATH を子の zsh が継ぐと、zsh 更新後に消えた旧版の関数パスを見続ける
+    typeset +x FPATH
   elif [ -n "${BASH_VERSION-}" ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
   fi

@@ -4,7 +4,7 @@
 「prezto が管理するもの」に分けて配備する。`~/.zprofile` だけは mise の
 shell activation と共存させるため、symlink ではなく source するブロックとして取り込む。
 `~/.zpreztorc` は prezto の既定を元にした自前管理版で、テーマは `pure`。
-`~/.zshenv` も prezto の `runcoms/zshenv` を元にした自前管理版で、中身は同じ。
+`~/.zshenv` も prezto の `runcoms/zshenv` を元にした自前管理版。
 
 ## 管理分担
 
@@ -58,5 +58,10 @@ shell activation と共存させるため、symlink ではなく source する�
 - 役割は「ログインシェルでも対話シェルでもないとき、`~/.zprofile` を取り込む」こと
   （`SHLEVL` が 1 かつ login でないとき）。`~/.zprofile` には mise の activation と
   prezto の zprofile ブロックが入るので、非対話シェルでも環境変数が揃う
+- 親プロセスから継いだ `FPATH` で標準関数（`compinit`）が見つからないときは、`fpath` を zsh の既定値に戻す。
+  Homebrew の zsh 更新後も、更新前から動いている tmux や herdr は消えた旧版のパスを渡してくるため。
+  `FPATH` を export する `brew shellenv` の直後（`zsh/lib/00.eval.sh`）でも export を外し、新たに広がるのを防ぐ。
+  更新前に開いたシェル自体は直らないので、`exec zsh` で読み直す
+- Homebrew の補完（`share/zsh/site-functions`）は、prezto の `compinit` に間に合うよう `zshenv` で `fpath` に足す
 - `~/.zprezto` 側の `runcoms/zshenv` は編集しない。編集すると `mise bootstrap repos update` が dirty で止まる
 - prezto の既定に追従したいときは、`~/.zprezto/runcoms/zshenv` と差分を確認してこのファイルへ取り込む

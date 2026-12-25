@@ -14,11 +14,21 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # 更新前から動いている tmux や herdr などから、消えた旧版 zsh を指す FPATH を継ぐと標準関数を読めない。
 # 標準関数 (compinit で代表) が見つからないときだけ、FPATH なしで起動した zsh の既定値に戻す。
+# PATH 先頭の zsh が実行中のものとは限らないため、module_path が一致する zsh から取る。
 () {
   (( $# )) && return
-  fpath=( ${(f)"$(unset FPATH; zsh -fc 'print -l $fpath')"} )
-  typeset -g +x FPATH
+  local zsh_bin
+  local -a defaults
+  for zsh_bin in ${(f)"$(whence -pa zsh)"}; do
+    defaults=( ${(f)"$(unset FPATH; $zsh_bin -fc '[[ $1 == "$module_path" ]] && print -l $fpath' zsh "$module_path")"} )
+    (( $#defaults )) && fpath=( $defaults ) && return
+  done
 } $^fpath/compinit(N)
+
+# FPATH は子に継がせない (zsh/lib/00.eval.sh) ので、Homebrew の補完はここで足す。
+# prezto が zshrc の先頭で compinit を実行するため、brew shellenv を待つと間に合わない。
+typeset -gU +x FPATH fpath
+fpath=( {/opt/homebrew,/home/linuxbrew/.linuxbrew}/share/zsh/site-functions(N-/) $fpath )
 
 # Ensure that a non-login, non-interactive shell has a defined environment.
 if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then

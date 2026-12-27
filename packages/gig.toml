@@ -1,0 +1,4 @@
+# gig（github:GigLang/gig）
+[tools."github:GigLang/gig"]
+version = "0.2.0"
+asset_pattern = 'gig-{{ arch(x64="x86_64", arm64="aarch64") }}-{{ os(macos="macos", linux="linux") }}-{{ version }}.tar.xz'

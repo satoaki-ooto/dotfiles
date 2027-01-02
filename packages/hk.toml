@@ -1,5 +1,7 @@
-# hk（git hook マネージャー、aqua:jdx/hk）
+# hk（git hook マネージャー、packslip:github.com/jdx/hk）
 [tools.hk]
 version = "latest"
 # 追従を優先するため age 制限を外す
 minimum_release_age = "0d"
+# リリースワークフローが main ブランチから署名されているため ref を明示する
+workflow = "release.yml@refs/heads/main"
